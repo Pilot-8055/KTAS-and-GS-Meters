@@ -20,12 +20,6 @@ The addon displays **True Airspeed (KTAS)** and **Ground Speed (GS)** using roll
 
 The addon is currently available **only as a Tampermonkey userscript**.
 
-### Requirements
-
-- A desktop browser compatible with Tampermonkey.
-- [Tampermonkey](https://www.tampermonkey.net/).
-- An internet connection to access GeoFS.
-
 ### Steps
 
 1. Install the Tampermonkey browser extension.
@@ -79,10 +73,6 @@ Changing these values allows the counters to be repositioned and resized.
 - The counters hide automatically if the airspeed gauge cannot be located.
 - If speed data is unavailable, the corresponding counter dims and displays `0000`.
 - The addon currently supports installation through Tampermonkey only.
-
-## Updates
-
-When updating the addon, replace the existing userscript contents with the latest version.
 
 ## License
 
