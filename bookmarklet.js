@@ -1,0 +1,1 @@
+javascript:(function(){fetch('https://raw.githubusercontent.com/Pilot-8055/KTAS-and-GS-Meters/refs/heads/main/ktas-gs-meter.js').then(r=>r.text()).then(t=>eval(t));})();
