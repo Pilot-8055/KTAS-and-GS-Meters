@@ -75,7 +75,7 @@ The following parameters can be adjusted at the beginning of the userscript:
 | Left position | 0.52 |
 | Right position | 0.53 |
 | Vertical position | 0.4 |
-| Translucency | 70% |
+| Translucency | 50% |
 
 Changing these values allows the counters to be repositioned and resized.
 
