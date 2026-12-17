@@ -3,7 +3,7 @@
    var GAUGE="#geofs-ui-3dview > div:nth-of-type(3) > div:nth-of-type(21)"   // 21st div, breaks if the panel order changes
   const HOST='#geofs-ui-3dview'
  const SIZE=.32,KTAS_X=-.52,KGS_X=.53,UP=.4
-     let GLASS=0.7
+     let GLASS=0.5
   const FPS=60
    const MS_TO_KT=1.943844,DIGITS=4,D=170,DW=32,DH=42
  var BEZEL=7
@@ -71,7 +71,6 @@
     function fadeOf(el,stop){var o=1
   while(el&&el!==stop&&el!==document.documentElement){var cs=getComputedStyle(el)
        if(cs.display=='none'||cs.visibility=='hidden')return 0
-     var n=parseFloat(cs.opacity);if(!isNaN(n))o=o*n
         el=el.parentElement}
     return o}
 
@@ -81,12 +80,13 @@
       var r=gauge&&gauge.getBoundingClientRect()
     var ok=gauge&&r.width>30&&r.height>30
    var host=ok?(gauge.closest(HOST)||document.body):null
-     var fade=ok?fadeOf(gauge,host):0,z=ok?(parseInt(getComputedStyle(gauge).zIndex,10)||60):0
-    var state=fade+'|'+z
+     var shown=ok&&fadeOf(gauge,host)>0,z=ok?(parseInt(getComputedStyle(gauge).zIndex,10)||60):0
+    var alpha=!shown?0:document.body.classList.contains('geofs-transparentUI')?+(1-GLASS).toFixed(2):1
+    var state=alpha+'|'+z
     if(state!=prevState){prevState=state;prevBox=''
-        for(var i=0;i<plates.length;i++){plates[i].node.style.display=fade>0?'':'none'
-      plates[i].node.style.opacity=String(fade);plates[i].node.style.zIndex=String(z)}}
-   if(fade<=0)return
+        for(var i=0;i<plates.length;i++){plates[i].node.style.display=alpha>0?'':'none'
+      plates[i].node.style.opacity=String(alpha);plates[i].node.style.zIndex=String(z)}}
+   if(alpha<=0)return
     plates.forEach(function(p){if(p.node.parentNode!==host){host.appendChild(p.node);prevBox=''}})
       var cx=r.left+r.width/2,cy=r.top+r.height/2
     var box=cx.toFixed(1)+'|'+cy.toFixed(1)+'|'+r.width.toFixed(1)
@@ -104,9 +104,6 @@
   var raf=0
     function loop(){var s=getSpeeds()
    ktas.setVal(s.tas);kgs.setVal(s.gs)
-      var t=document.body.classList.contains('geofs-transparentUI')?GLASS:0
-    if(t!==lastT){lastT=t
-        plates.forEach(function(p){p.node.style.setProperty('--glass',String(t))})}
   update();firstRun=false
       raf=requestAnimationFrame(loop)}
  loop()
