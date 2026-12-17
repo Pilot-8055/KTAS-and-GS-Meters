@@ -18,11 +18,16 @@ The addon displays **True Airspeed (KTAS)** and **Ground Speed (GS)** using roll
 
 ## Installation
 
-The addon is currently available **only as a Tampermonkey userscript**.
+KTAS & GS Meters is currently available in two formats:
 
-### Steps
+- **Tampermonkey Userscript**
+- **Bookmarklet**
 
-1. Install the Tampermonkey browser extension.
+### Option 1: Tampermonkey
+
+#### Steps
+
+1. Install the [Tampermonkey](https://www.tampermonkey.net/) browser extension.
 2. Open the Tampermonkey dashboard.
 3. Create a new userscript.
 4. Copy the complete contents of `ktas-gs-meters.user.js`.
@@ -31,6 +36,22 @@ The addon is currently available **only as a Tampermonkey userscript**.
 7. Open or reload [GeoFS](https://www.geo-fs.com/).
 
 The two speed counters should appear above the airspeed indicator.
+
+### Option 2: Bookmarklet
+
+#### Steps
+
+1. Make sure your browser's bookmarks bar is visible.
+2. Create a new bookmark.
+3. Name it **KTAS & GS Meters**.
+4. Copy the complete bookmarklet code.
+5. Paste the code into the bookmark's URL or address field.
+6. Save the bookmark.
+7. Open GeoFS and click the **KTAS & GS Meters** bookmark.
+
+The counters should appear above the airspeed indicator.
+
+**Note:** The bookmarklet code must be pasted into the bookmark's URL field, not its name field. Make sure the `javascript:` prefix is retained.
 
 ## Instruments
 
@@ -43,13 +64,6 @@ Displays the aircraft's true airspeed in knots, accounting for atmospheric condi
 Displays the aircraft's speed relative to the ground in knots.
 
 Both counters use four-digit mechanical-style displays.
-
-## Appearance
-
-The addon supports two instrument appearance modes:
-
-- **Solid Mode:** The counters have solid instrument faces and bezels.
-- **Translucent Mode:** When GeoFS's translucent-instruments setting is enabled, the counters adapt with transparent faces and bezels while retaining clearly visible white digits.
 
 ## Configuration
 
@@ -77,8 +91,3 @@ Changing these values allows the counters to be repositioned and resized.
 ## License
 
 This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
-
----
-
-**KTAS & GS Meters**  
-A GeoFS cockpit enhancement addon.
